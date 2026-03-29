@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Auto Pro HUD V1</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .box {
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 15px;
+        width: 320px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 20px;
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 10px 0;
+    }
+
+    input[type="checkbox"] {
+        transform: scale(1.2);
+    }
+
+    .slider-box {
+        margin-top: 10px;
+    }
+
+    input[type="range"] {
+        width: 100%;
+    }
+
+    .footer {
+        text-align: right;
+        font-size: 10px;
+        margin-top: 15px;
+        opacity: 0.6;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Auto Pro HUD V1</h1>
+
+    <div class="row">
+        <span>ดูดหัว 75%</span>
+        <input type="checkbox">
+    </div>
+
+    <div class="row">
+        <span>กันแบน</span>
+        <input type="checkbox">
+    </div>
+
+    <div class="row">
+        <span>ช่วยลาก 65%</span>
+        <input type="checkbox">
+    </div>
+
+    <div class="row">
+        <span>FPS 60-100</span>
+        <input type="checkbox">
+    </div>
+
+    <div class="slider-box">
+        <div class="row">
+            <span>DPI 500-1000</span>
+            <span id="dpiValue">50%</span>
+        </div>
+        <input type="range" min="0" max="100" value="50" id="dpiSlider">
+    </div>
+
+    <div class="footer">BY AutoNTP</div>
+</div>
+
+<script>
+    const slider = document.getElementById("dpiSlider");
+    const value = document.getElementById("dpiValue");
+
+    slider.oninput = function() {
+        value.innerText = this.value + "%";
+    }
+</script>
+
+</body>
+</html>
